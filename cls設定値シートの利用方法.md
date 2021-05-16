@@ -24,7 +24,7 @@ obj設定値シート.ロード
 |key|value|
 
 ```vb
-Dim txtValue as String
+Dim txtValue As String
 txtValue = obj設定値シート.設定値リスト.Item("key")
 ```
 #### リスト
@@ -35,6 +35,46 @@ txtValue = obj設定値シート.設定値リスト.Item("key")
 |key|value2|
 
 ```vb
-Dim varValue as Variant
+Dim varValue As Variant
 varValue = obj設定値シート.設定値リスト.Item("key")
 ```
+
+### 階層あり
+
+#### 単項目
+
+|グループ|キー|値|
+|---|---|---|
+|group|key|value|
+
+```vb
+' Dictionary型
+Dim objGroup As Object
+Set objGroup = obj設定値シート.設定値リスト.Item("group")
+
+Dim varKeys As Variant
+varKeys = objGroup.Keys
+
+Dim varValue As String
+varValue = obj設定値シート.設定値リスト.Item("group").Item(varKeys(0))
+```
+
+#### リスト
+
+|グループ|キー|値|
+|---|---|---|
+|group|key|value1|
+|group|key|value2|
+
+```vb
+' Dictionary型
+Dim objGroup As Object
+Set objGroup = obj設定値シート.設定値リスト.Item("group")
+
+Dim varKeys As Variant
+varKeys = objGroup.Keys
+
+Dim varValue As Variant
+varValue = obj設定値シート.設定値リスト.Item("group").Item(varKeys(0))
+```
+
