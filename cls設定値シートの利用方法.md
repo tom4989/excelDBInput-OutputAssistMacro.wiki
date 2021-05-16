@@ -13,12 +13,28 @@ obj設定値シート.ロード
 
 ```
 
-
 ## 設定値の取得
+
+### 階層なし
+
+#### 単項目
 
 |キー|値|
 |---|---|
 |key|value|
 
-* Dictionary
-    * [key] = value
+```vb
+Dim txtValue as String
+txtValue = obj設定値シート.設定値リスト.Item("key")
+```
+#### リスト
+
+|キー|値|
+|---|---|
+|key|value1|
+|key|value2|
+
+```vb
+Dim varValue as Variant
+varValue = obj設定値シート.設定値リスト.Item("key")
+```
